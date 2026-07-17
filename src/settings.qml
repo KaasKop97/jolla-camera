@@ -72,6 +72,7 @@ SettingsBase {
         property int videoBitRate: 12000000
 
         property bool saveLocationInfo
+        property bool shutterSoundEnabled
 
         property bool qrFilterEnabled: false
         property bool colorFiltersEnabled: false
