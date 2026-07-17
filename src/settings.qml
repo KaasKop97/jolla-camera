@@ -15,7 +15,7 @@ SettingsBase {
     property string deviceId: global.deviceId
 
     readonly property int aspectRatio: mode.aspectRatio
-    property var viewfinderGridValues: [ "none", "thirds" ]
+    property var viewfinderGridValues: [ "none", "thirds", "fourths" ]
 
     readonly property var settingsDefaults: ({
                                                  "iso": 0,
@@ -31,7 +31,7 @@ SettingsBase {
                                             && modeSettings.timer === settingsDefaults["timer"]
                                             && modeSettings.viewfinderGrid === settingsDefaults["viewfinderGrid"]
                                             && modeSettings.exposureMode === settingsDefaults["exposureMode"]
-                                            && modeSettings.flash == settingsDefaults["flash"]
+                                            && modeSettings.flash === settingsDefaults["flash"]
 
     function reset() {
         var basePath = globalSettings.path + "/" + modeSettings.path
@@ -326,6 +326,7 @@ SettingsBase {
         switch (grid) {
         case "none": return "image://theme/icon-camera-grid-none"
         case "thirds": return "image://theme/icon-camera-grid-thirds"
+        case "fourths": return "image://theme/icon-camera-grid-thirds"
         default: return ""
         }
     }
@@ -338,6 +339,9 @@ SettingsBase {
         case "thirds":
             //% "Thirds grid"
             return qsTrId("camera_settings-la-thirds_grid")
+        case "fourths":
+            //% "Fourths grid"
+            return qsTrId("camera_settings-la-fourths_grid")
         default: return ""
         }
     }
