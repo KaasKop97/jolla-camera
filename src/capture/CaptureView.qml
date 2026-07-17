@@ -320,6 +320,7 @@ FocusScope {
     NonGraphicalFeedback {
         id: shutterEvent
         event: "camera_shutter"
+
     }
 
     NonGraphicalFeedback {
@@ -581,7 +582,10 @@ FocusScope {
                 // HDR case emits the exposed already on the first image, delay the feedback so user avoids
                 // moving the device until it's safe again.
                 if (camera.exposure.exposureMode == Camera.ExposureHDR) {
-                    shutterEvent.play()
+                    if (Settings.global.shutterSoundEnabled) {
+                        console.log("Playing shutter sound!")
+                        shutterEvent.play()
+                    }
                     captureAnimation.start()
                 }
 
@@ -596,7 +600,9 @@ FocusScope {
             }
             onImageExposed: {
                 if (camera.exposure.exposureMode != Camera.ExposureHDR) {
-                    shutterEvent.play()
+                    if (Settings.global.shutterSoundEnabled) {
+                        shutterEvent.play()
+                    }
                     captureAnimation.start()
                 } else {
                     flashAnimation.start()

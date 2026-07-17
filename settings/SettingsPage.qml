@@ -61,6 +61,18 @@ ApplicationSettings {
         onClicked: Settings.global.saveLocationInfo = !Settings.global.saveLocationInfo
     }
 
+    Label {
+        //% "Positioning is turned off. Enable it in Settings | Connectivity | Location"
+        text: qsTrId("camera_settings-la-enable_location")
+        wrapMode: Text.Wrap
+        x: Theme.horizontalPageMargin
+        width: parent.width - 2*x
+        color: Theme.highlightColor
+        font.pixelSize: Theme.fontSizeSmall
+        visible: !locationSettings.locationEnabled
+    }
+
+
     IconTextSwitch {
         automaticCheck: false
         icon.source: "image://theme/icon-m-qr"
@@ -73,15 +85,16 @@ ApplicationSettings {
         onClicked: Settings.global.qrFilterEnabled = !Settings.global.qrFilterEnabled
     }
 
-    Label {
-        //% "Positioning is turned off. Enable it in Settings | Connectivity | Location"
-        text: qsTrId("camera_settings-la-enable_location")
-        wrapMode: Text.Wrap
-        x: Theme.horizontalPageMargin
-        width: parent.width - 2*x
-        color: Theme.highlightColor
-        font.pixelSize: Theme.fontSizeSmall
-        visible: !locationSettings.locationEnabled
+    IconTextSwitch {
+        automaticCheck: true
+        icon.source: "image://theme/icon-m-qr"
+        //% "Enable shutter sound"
+        text: qsTrId("camera_settings-la-enable_shutter_sound")
+        //% "Play shutter sound"
+        description: qsTrId("camera_settings-la-enable_shutter_sound_description")
+        enabled: AccessPolicy.cameraEnabled
+        checked: Settings.global.shutterSoundEnabled
+        onClicked: Settings.global.shutterSoundEnabled = !Settings.global.shutterSoundEnabled
     }
 
     ComboBox {
