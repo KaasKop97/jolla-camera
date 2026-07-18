@@ -369,51 +369,46 @@ SettingsOverlay {
     Item {
         id: grid
 
-        property real gridWidth: captureView.viewfinderOrientation % 180 == 0 ? focusArea.width : focusArea.height
-        property real gridHeight: captureView.viewfinderOrientation % 180 == 0 ? focusArea.height : focusArea.width
+        property int divisions: Settings.global.viewfinderGrid
+
+        property real gridWidth: captureView.viewfinderOrientation % 180 == 0
+                                 ? focusArea.width
+                                 : focusArea.height
+
+        property real gridHeight: captureView.viewfinderOrientation % 180 == 0
+                                  ? focusArea.height
+                                  : focusArea.width
 
         anchors.centerIn: parent
         anchors.verticalCenterOffset: isPortrait ? captureView.viewfinderOffset : 0
         anchors.horizontalCenterOffset: isPortrait ? 0 : captureView.viewfinderOffset
 
-        visible: Settings.global.viewfinderGrid != "none"
-                 && camera.cameraStatus == Camera.ActiveStatus
+        width: gridWidth
+        height: gridHeight
 
-        width: gridWidth / 3
-        height: gridHeight / 3
+        visible: divisions > 0 &&
+                 camera.cameraStatus === Camera.ActiveStatus
 
-        GridLine {
-            anchors {
-                horizontalCenter: grid.horizontalCenter
-                verticalCenter: grid.top
+        Repeater {
+            model: Math.max(0, grid.divisions - 1)
+
+            delegate: GridLine {
+                width: grid.width
+
+                x: 0
+                y: Math.round((index + 1) * grid.height / grid.divisions)
             }
-            width: grid.gridWidth
         }
 
-        GridLine {
-            anchors {
-                horizontalCenter: grid.horizontalCenter
-                verticalCenter: grid.bottom
-            }
-            width: grid.gridWidth
-        }
+        Repeater {
+            model: Math.max(0, grid.divisions - 1)
 
-        GridLine {
-            anchors {
-                horizontalCenter: grid.left
-                verticalCenter: grid.verticalCenter
-            }
-            width: grid.gridHeight
-            rotation: 90
-        }
+            delegate: GridLine {
+                height: grid.height
 
-        GridLine {
-            anchors {
-                horizontalCenter: grid.right
-                verticalCenter: grid.verticalCenter
+                x: Math.round((index + 1) * grid.width / grid.divisions)
+                y: 0
             }
-            width: grid.gridHeight
-            rotation: 90
         }
     }
 

@@ -15,7 +15,7 @@ SettingsBase {
     property string deviceId: global.deviceId
 
     readonly property int aspectRatio: mode.aspectRatio
-    property var viewfinderGridValues: [ "none", "thirds", "fourths" ]
+    property var viewfinderGridValues: [ 0, 3, 4 ]
 
     readonly property var settingsDefaults: ({
                                                  "iso": 0,
@@ -324,22 +324,22 @@ SettingsBase {
 
     function viewfinderGridIcon(grid) {
         switch (grid) {
-        case "none": return "image://theme/icon-camera-grid-none"
-        case "thirds": return "image://theme/icon-camera-grid-thirds"
-        case "fourths": return "image://theme/icon-camera-grid-thirds"
+        case 0: return "image://theme/icon-camera-grid-none"
+        case 3: return "image://theme/icon-camera-grid-thirds"
+        case 4: return "image://theme/icon-camera-grid-thirds"
         default: return ""
         }
     }
 
     function viewfinderGridText(grid) {
         switch (grid) {
-        case "none":
+        case 0:
             //% "No grid"
             return qsTrId("camera_settings-la-no_grid")
-        case "thirds":
+        case 3:
             //% "Thirds grid"
             return qsTrId("camera_settings-la-thirds_grid")
-        case "fourths":
+        case 4:
             //% "Fourths grid"
             return qsTrId("camera_settings-la-fourths_grid")
         default: return ""
