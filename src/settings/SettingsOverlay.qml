@@ -408,6 +408,7 @@ PinchArea {
                 c = c + (flashMenu.active ? 1 : 0)
                 c = c + (exposureModeMenu.active ? 1 : 0)
                 c = c + (isoMenu.active ? 1 : 0)
+                c = c + (leveller.active ? 1 : 0)
                 return c
             }
 
@@ -529,6 +530,20 @@ PinchArea {
                     property: "viewfinderGrid"
                     value: modelData
                     icon: Settings.viewfinderGridIcon(modelData)
+                }
+            }
+
+            SettingsMenu {
+                id: leveller
+                width: overlay._menuWidth
+                title: Settings.levellerText
+                header: upperHeader
+                model: [ false, true ]
+                delegate: SettingsMenuItem {
+                    settings: Settings.mode
+                    property: "leveller"
+                    value: modelData
+                    icon: "image://theme/icon-camera-video"
                 }
             }
 

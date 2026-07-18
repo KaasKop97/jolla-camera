@@ -97,6 +97,7 @@ SettingsBase {
             property int meteringMode: Camera.MeteringMatrix
             property int timer: 0
             property int aspectRatio: -1
+            property bool leveller: false
 
             Component.onCompleted: {
                 if (aspectRatio === -1) {
@@ -167,6 +168,14 @@ SettingsBase {
             //% "Light sensitivity • ISO %1"
             return qsTrId("camera_settings-la-light-sensitivity-iso_value").arg(iso)
         }
+    }
+
+    function levellerText(levellerState) {
+        return levellerState
+                ? //% "Leveller on"
+                  qsTrId("camera_settings-la-leveller_on")
+                : //% "Leveller off"
+                  qsTrId("camera_settings-la-leveller_off")
     }
 
     function meteringModeIcon(mode) {

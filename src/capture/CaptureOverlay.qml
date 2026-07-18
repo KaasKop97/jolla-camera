@@ -34,6 +34,8 @@ SettingsOverlay {
 
     property var _startTime: new Date()
 
+    property real levellerAngle: 0
+
     width: captureView.width
     height: captureView.height
 
@@ -362,6 +364,62 @@ SettingsOverlay {
             if (enabled && _recSecsRemaining <= 0 && camera) {
                 camera.videoRecorder.stop()
             }
+        }
+    }
+
+    // Leveller
+    Item {
+        id: leveller
+
+        anchors.centerIn: parent
+        anchors.verticalCenterOffset: isPortrait ? captureView.viewfinderOffset : 0
+        anchors.horizontalCenterOffset: isPortrait ? 0 : captureView.viewfinderOffset
+
+        Component.onCompleted: console.log("leveller initialized")
+
+        visible: Settings.mode.leveller
+
+        Accelerometer {
+            id: accelerometer
+            active: Settings.mode.leveller
+
+            onReadingChanged: {
+                if (!reading)
+                    return
+
+                if (isPortrait) {
+                    levellerAngle = Math.atan2(reading.x, reading.y) * 180 / Math.PI
+                } else {
+                    levellerAngle = Math.atan2(reading.y, -reading.x) * 180 / Math.PI
+                }
+
+            }
+        }
+
+        Rectangle {
+            width: captureView.width / 3
+            height: 2
+
+            anchors.centerIn: parent
+
+            color: Theme.rgba("red", Theme.opacityHigh)
+        }
+
+        Rectangle {
+            width: 4
+            height: 4
+            anchors.centerIn: parent
+        }
+
+        Rectangle {
+            width: captureView.width / 3
+            height: 2
+
+            anchors.centerIn: parent
+            color: Theme.rgba("red", Theme.opacityHigh)
+
+            rotation: levellerAngle
+            antialiasing: true
         }
     }
 
